@@ -76,10 +76,11 @@ export function SiteNavbar({ landing = false }) {
   );
 }
 
-export function PageHeading({ eyebrow, title, description }) {
+export function PageHeading({ eyebrow, title, description, level = 1 }) {
+  const Heading = level === 2 ? "h2" : "h1";
   return <div className="page-heading">
     {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
+    <Heading>{title}</Heading>
     {description && <p className="muted">{description}</p>}
   </div>;
 }

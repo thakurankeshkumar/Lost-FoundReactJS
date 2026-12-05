@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { apiRequest } from "./api";
 import AuthContext from "./authContext";
 import { useAuth } from "./useAuth";
@@ -66,5 +66,9 @@ export function LoadingPage({ message = "Loading..." }) {
 }
 
 export function ErrorPage({ message }) {
-  return <main className="screen-state error-state" role="alert">{message}</main>;
+  return <main className="screen-state error-state" role="alert">
+    <h1>Unable to load this page</h1>
+    <p>{message}</p>
+    <Link className="button button-outline" to="/">Back to home</Link>
+  </main>;
 }

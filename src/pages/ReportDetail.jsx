@@ -137,7 +137,7 @@ export function ReportDetailPage() {
   }
 
   if (loading) return <div className="site-shell"><SiteNavbar /><main className="screen-state">Loading report details...</main></div>;
-  if (!report || error) return <div className="site-shell"><SiteNavbar /><main className="screen-state"><h1>Report not found</h1><Notice>{error || "This report may have been removed or resolved."}</Notice><Link className="button button-primary" to="/reports">Browse reports</Link></main></div>;
+  if (!report || error) return <div className="site-shell"><SiteNavbar /><main className="screen-state"><h1>{error ? "Unable to load report" : "Report not found"}</h1><Notice>{error || "This report may have been removed or resolved."}</Notice><Link className="button button-primary" to="/reports">Browse reports</Link></main></div>;
 
   const images = report.images || [];
   return <div className="site-shell"><SiteNavbar /><main className="page-container">

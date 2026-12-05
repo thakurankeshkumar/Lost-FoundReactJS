@@ -2,23 +2,17 @@ import { useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useNavigate } from "react-router-dom";
 import { AuthProvider, RequireAuth } from "./auth";
 import { useAuth } from "./useAuth";
-import { SiteNavbar } from "./components";
 import { LoginPage, RegisterPage } from "./pages/AuthPages";
 import { HomePage } from "./pages/Home";
 import { ReportDetailPage } from "./pages/ReportDetail";
 import { EditReportPage, NewReportPage, ReportsPage } from "./pages/Reports";
 import {
-  AdminClaimsPage,
-  AdminOverviewPage,
-  AdminReportsPage,
-  AdminUsersPage,
-  DashboardPage,
-  MyReportsPage,
-  ProfilePage,
+  AdminClaimsPage, AdminOverviewPage, AdminReportsPage,
+  AdminUsersPage, DashboardPage, MyReportsPage, ProfilePage,
 } from "./pages/Workspace";
 
 function LandingRoute() {
-  const { user, status, authError, refreshUser } = useAuth();
+  const { user, status } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -29,9 +23,6 @@ function LandingRoute() {
 
   if (status === "loading" || (status === "ready" && user)) {
     return <main className="screen-state" aria-live="polite">Checking your account...</main>;
-  }
-  if (status === "error") {
-    return <div className="site-shell"><SiteNavbar landing /><main className="screen-state error-state"><h1>We couldn’t verify your account</h1><p>{authError}</p><button className="button button-primary" onClick={refreshUser}>Try again</button></main></div>;
   }
   return <HomePage />;
 }
