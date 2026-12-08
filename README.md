@@ -35,4 +35,4 @@ Both deployed sites must use HTTPS. For reliable cookie login across browsers, u
 - Zod for client-side validation; the Next.js API still validates every request independently.
 - Fetch API with `credentials: "include"` so the browser sends the backend's HttpOnly session cookie.
 
-Run `npm test`, `npm run lint`, and `npm run build` to validate the frontend.
+Run `npm run lint` and `npm run build` to validate the frontend.
